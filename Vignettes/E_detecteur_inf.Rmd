@@ -1,0 +1,18 @@
+---
+title: "E_detecteur_inf"
+output: html_document
+---
+
+```{r}
+source("../R/E_Detecteur_inf.R")
+```
+
+```{r}
+set.seed(123)
+alpha=0.05
+t_final=1000
+out <- sim_changepointPP(tau0 = 90, lambda = c(0.1, 1), t_final )
+res <- run_daily_arl_detector(out, t_final , A = 1/alpha, tol = 1e-8, max_iter = 500)
+res$detected_day # Ngày phát hiện changepoint (so với tau0 = 50)
+```
+
